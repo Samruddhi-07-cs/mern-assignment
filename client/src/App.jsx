@@ -156,12 +156,20 @@ const previousReview = () => {
     (prev) => (prev - 1 + reviews.length) % reviews.length
   );
 };
+// ================= AUTOMATIC REVIEW SLIDER =================
+useEffect(() => {
+  const reviewTimer = setInterval(() => {
+    setCurrentReview((prev) => (prev + 1) % reviews.length);
+  }, 4000);
+
+  return () => clearInterval(reviewTimer);
+}, []);
 
   // Automatically change the hero slide every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
+    }, 2000);
 
     return () => clearInterval(timer);
   }, []);
@@ -659,11 +667,10 @@ const previousReview = () => {
     <div className="thali-card veg best">
 
       <div className="thali-image">
-
-        <img
-          src="/image/maswadi-thali.jpg"
-          alt="Special Maswadi Thali"
-        />
+  <img
+    src="/image/special-maswadi-thali.jpg"
+    alt="Special Maswadi Thali"
+  />
 
         <span className="best-seller">
           BEST SELLER
@@ -933,54 +940,6 @@ const previousReview = () => {
 </section>
 
 
-      {/* =====================================================
-          6. GALLERY — MOMENTS & MEMORIES
-      ====================================================== */}
-      <section id="gallery" className="gallery-section">
-
-        <div className="section-heading">
-
-          <span>GALLERY</span>
-
-          <h2>
-            Moments & Memories
-          </h2>
-
-          <div className="heading-line"></div>
-
-          <p>
-            A glimpse of our food, our kitchen,
-            and the happy faces of our guests.
-          </p>
-
-        </div>
-
-
-        <div className="gallery-grid">
-
-          {gallery.map((item, index) => (
-            <div
-              className={`gallery-item gallery-${index + 1}`}
-              key={item.image}
-            >
-
-              <img
-                src={item.image}
-                alt={item.title}
-              />
-
-              <div className="gallery-overlay">
-                <span>{item.title}</span>
-              </div>
-
-            </div>
-          ))}
-
-        </div>
-
-      </section>
-
-
 
           {/* =====================================================
           6. GALLERY — MOMENTS & MEMORIES
@@ -1152,13 +1111,15 @@ const previousReview = () => {
             >
               Order on Swiggy
             </a>
-
             <a
-              href="#"
-              className="order-btn zomato-btn"
-            >
-              Order on Zomato
-            </a>
+  href="https://www.zomato.com/pune/krushnakala-khanawal-wadgaon-sheri/order"
+  className="order-btn zomato-btn"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Order on Zomato
+</a>
+
 
           </div>
 
