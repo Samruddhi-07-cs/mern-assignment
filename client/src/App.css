@@ -4783,3 +4783,87 @@ section {
   }
 
 }
+/* =====================================================
+   KRUSHNAKALA HERO SLIDER ANIMATION
+   Add this at the END of App.css
+===================================================== */
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: background-position 1s ease, background-image 1s ease;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-image-ring {
+  animation: heroImageIn 1s ease both;
+}
+
+.hero-image-ring img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@keyframes heroImageIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-content {
+  animation: heroContentIn 0.8s ease both;
+}
+
+@keyframes heroContentIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slider-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 45px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 5;
+}
+
+.slider-dots button {
+  width: 13px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.slider-dots button.active {
+  width: 35px;
+  background: #f5b52b;
+}

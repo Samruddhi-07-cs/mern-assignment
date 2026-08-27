@@ -108,13 +108,7 @@ const reviews = [
   },
 ];
 
-function App() {
-  const [cart, setCart] = useState([]);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [currentReview, setCurrentReview] = useState(0);
-
-  const heroSlides = [
+const heroSlides = [
     {
       title1: "अस्सल चव,",
       title2: "आपल्या खानावळीची!",
@@ -144,6 +138,12 @@ function App() {
     },
   ];
 
+function App() {
+  const [cart, setCart] = useState([]);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [currentReview, setCurrentReview] = useState(0);
+
   const currentHero = heroSlides[activeSlide];
   const nextReview = () => {
   setCurrentReview(
@@ -157,13 +157,14 @@ const previousReview = () => {
   );
 };
 
+  // Automatically change the hero slide every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [heroSlides.length]);
+  }, []);
 
   const addToCart = (item) => {
     setCart((prev) => [...prev, item]);
@@ -329,7 +330,7 @@ const previousReview = () => {
                 className="outline-button"
                 onClick={() => scrollToSection("menu")}
               >
-                View Menu →
+                View Menu
               </button>
 
             </div>
@@ -344,7 +345,10 @@ const previousReview = () => {
 
           <div className="hero-image-area">
 
-            <div className="hero-image-ring">
+            <div
+              className="hero-image-ring"
+              key={activeSlide}
+            >
               <img
                 src={currentHero.image}
                 alt="Maharashtrian food"
@@ -599,7 +603,7 @@ const previousReview = () => {
         className="thali-order"
         type="button"
         onClick={() =>
-          addToOrder({
+          addToCart({
             name: "Chicken Thali",
             price: 210,
           })
@@ -639,7 +643,7 @@ const previousReview = () => {
         className="thali-order"
         type="button"
         onClick={() =>
-          addToOrder({
+          addToCart({
             name: "Mutton Thali",
             price: 350,
           })
@@ -690,7 +694,7 @@ const previousReview = () => {
         className="thali-order"
         type="button"
         onClick={() =>
-          addToOrder({
+          addToCart({
             name: "Special Maswadi Thali",
             price: 270,
           })
@@ -733,7 +737,7 @@ const previousReview = () => {
         className="thali-order"
         type="button"
         onClick={() =>
-          addToOrder({
+          addToCart({
             name: "Veg Thali",
             price: 120,
           })
@@ -776,7 +780,7 @@ const previousReview = () => {
         className="thali-order"
         type="button"
         onClick={() =>
-          addToOrder({
+          addToCart({
             name: "Egg Thali",
             price: 210,
           })
@@ -978,126 +982,204 @@ const previousReview = () => {
 
 
 
-     {/* ================= FOOTER ================= */}
-<footer id="contact" className="footer">
+          {/* =====================================================
+          6. GALLERY — MOMENTS & MEMORIES
+      ====================================================== */}
 
-  <div className="footer-container">
+      <section id="gallery" className="gallery-section">
 
-    {/* BRAND */}
-    <div className="footer-brand">
-      <div className="footer-logo">
-        <div className="footer-logo-circle">कृ</div>
+        <div className="section-heading">
 
-        <div className="footer-logo-text">
-          <h2>कृष्णकला</h2>
-          <span>खानावळ</span>
+          <span>GALLERY</span>
+
+          <h2>
+            Moments & Memories
+          </h2>
+
+          <div className="heading-line"></div>
+
+          <p>
+            A glimpse of our food, our kitchen,
+            and the happy faces of our guests.
+          </p>
+
         </div>
-      </div>
-
-      <p className="footer-tagline">
-        अस्सल महाराष्ट्रीयन चव, आपल्या खानावळीची शान!
-      </p>
-
-      <div className="footer-social">
-        <a href="#" aria-label="Instagram">
-          <i className="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="#" aria-label="Facebook">
-          <i className="fa-brands fa-facebook-f"></i>
-        </a>
-
-        <a href="#" aria-label="WhatsApp">
-          <i className="fa-brands fa-whatsapp"></i>
-        </a>
-      </div>
-    </div>
 
 
-    {/* QUICK LINKS */}
-    <div className="footer-column">
-      <h3>Quick Links</h3>
+        <div className="gallery-grid">
 
-      <a href="#home">Home</a>
-      <a href="#menu">Menu</a>
-      <a href="#about">About Us</a>
-      <a href="#reviews">Wall of Love</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact Us</a>
-    </div>
+          {gallery.map((item, index) => (
 
+            <div
+              className={`gallery-item gallery-${index + 1}`}
+              key={item.image}
+            >
 
-    {/* CONTACT INFO */}
-    <div className="footer-column footer-contact">
-      <h3>Contact Info</h3>
+              <img
+                src={item.image}
+                alt={item.title}
+              />
 
-      <div className="contact-row">
-        <i className="fa-solid fa-location-dot"></i>
+              <div className="gallery-overlay">
+                <span>{item.title}</span>
+              </div>
 
-        <p>
-          Shop No. 13, Ninad Society,<br />
-          Somnath Nagar Rd,<br />
-          Near Ramchandra Sabhagruha,<br />
-          Wadgaon Sheri,<br />
-          Pune – 411014
-        </p>
-      </div>
+            </div>
 
-      <div className="contact-row">
-        <i className="fa-solid fa-phone"></i>
+          ))}
 
-        <a href="tel:07447761611">
-          074477 61611
-        </a>
-      </div>
+        </div>
 
-      <div className="contact-row timing">
-        <i className="fa-regular fa-clock"></i>
-
-        <span>
-          11:00 AM – 11:00 PM (Everyday)
-        </span>
-      </div>
-    </div>
+      </section>
 
 
-    {/* ORDER ONLINE */}
-    <div className="footer-column footer-order">
-      <h3>Order Online</h3>
+      {/* ================= FOOTER ================= */}
 
-      <a
-        href="#"
-        className="order-btn swiggy-btn"
-      >
-        Order on Swiggy
-      </a>
+      <footer id="contact" className="footer">
 
-      <a
-        href="#"
-        className="order-btn zomato-btn"
-      >
-        Order on Zomato
-      </a>
-    </div>
+        <div className="footer-container">
 
-  </div>
+          {/* BRAND */}
+
+          <div className="footer-brand">
+
+            <div className="footer-logo">
+
+              <div className="footer-logo-circle">
+                कृ
+              </div>
+
+              <div className="footer-logo-text">
+                <h2>कृष्णकला</h2>
+                <span>खानावळ</span>
+              </div>
+
+            </div>
+
+            <p className="footer-tagline">
+              अस्सल महाराष्ट्रीयन चव, आपल्या खानावळीची शान!
+            </p>
+
+            <div className="footer-social">
+
+              <a href="#" aria-label="Instagram">
+                <i className="fa-brands fa-instagram"></i>
+              </a>
+
+              <a href="#" aria-label="Facebook">
+                <i className="fa-brands fa-facebook-f"></i>
+              </a>
+
+              <a href="#" aria-label="WhatsApp">
+                <i className="fa-brands fa-whatsapp"></i>
+              </a>
+
+            </div>
+
+          </div>
 
 
-  {/* COPYRIGHT */}
-  <div className="footer-bottom">
+          {/* QUICK LINKS */}
 
-    <p>
-      © 2026 Krushnakala Khanawal. All Rights Reserved.
-    </p>
+          <div className="footer-column">
 
-    <p>
-      Made with <span>♥</span> for food lovers
-    </p>
+            <h3>Quick Links</h3>
 
-  </div>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About Us</a>
+            <a href="#reviews">Wall of Love</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact Us</a>
 
-</footer>
+          </div>
 
+
+          {/* CONTACT INFO */}
+
+          <div className="footer-column footer-contact">
+
+            <h3>Contact Info</h3>
+
+            <div className="contact-row">
+
+              <i className="fa-solid fa-location-dot"></i>
+
+              <p>
+                Shop No. 13, Ninad Society,<br />
+                Somnath Nagar Rd,<br />
+                Near Ramchandra Sabhagruha,<br />
+                Wadgaon Sheri,<br />
+                Pune – 411014
+              </p>
+
+            </div>
+
+            <div className="contact-row">
+
+              <i className="fa-solid fa-phone"></i>
+
+              <a href="tel:07447761611">
+                074477 61611
+              </a>
+
+            </div>
+
+            <div className="contact-row timing">
+
+              <i className="fa-regular fa-clock"></i>
+
+              <span>
+                11:00 AM – 11:00 PM (Everyday)
+              </span>
+
+            </div>
+
+          </div>
+
+
+          {/* ORDER ONLINE */}
+
+          <div className="footer-column footer-order">
+
+            <h3>Order Online</h3>
+
+            <a
+              href="https://www.swiggy.com/city/pune/krushnakala-khanawal-somnath-nagar-wadgaon-sheri-rest394642"
+              className="order-btn swiggy-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order on Swiggy
+            </a>
+
+            <a
+              href="#"
+              className="order-btn zomato-btn"
+            >
+              Order on Zomato
+            </a>
+
+          </div>
+
+        </div>
+
+
+        {/* COPYRIGHT */}
+
+        <div className="footer-bottom">
+
+          <p>
+            © 2026 Krushnakala Khanawal. All Rights Reserved.
+          </p>
+
+          <p>
+            Made with <span>♥</span> for food lovers
+          </p>
+
+        </div>
+
+      </footer>
 
       {/* =====================================================
           FLOATING CART
